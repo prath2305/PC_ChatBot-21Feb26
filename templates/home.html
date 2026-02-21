@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>PC AI Chatbot</title>
+
+    <!-- Futuristic Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Orbitron', sans-serif;
+            background: radial-gradient(circle at center, #0f2027, #203a43, #2c5364);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            color: #00f7ff;
+        }
+
+        .container {
+            width: 95%;
+            max-width: 650px;
+            background: rgba(0, 0, 0, 0.7);
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 0 25px #00f7ff;
+            backdrop-filter: blur(15px);
+        }
+
+        h1 {
+            text-align: center;
+            font-size: 2rem;
+            letter-spacing: 3px;
+            margin-bottom: 20px;
+            text-shadow: 0 0 10px #00f7ff, 0 0 20px #00f7ff;
+        }
+
+        textarea {
+            width: 100%;
+            height: 220px;
+            resize: none;
+            background: #000;
+            border: 2px solid #00f7ff;
+            border-radius: 12px;
+            padding: 15px;
+            color: #00f7ff;
+            font-size: 0.95rem;
+            box-shadow: inset 0 0 15px #00f7ff;
+            overflow-y: auto;
+        }
+
+        .input-group {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        input[type="text"] {
+            flex: 1;
+            padding: 12px;
+            border-radius: 12px;
+            border: 2px solid #00f7ff;
+            background: #000;
+            color: #00f7ff;
+            font-size: 1rem;
+            outline: none;
+            box-shadow: 0 0 10px #00f7ff;
+        }
+
+        input[type="text"]::placeholder {
+            color: #00f7ff88;
+        }
+
+        input[type="submit"] {
+            padding: 12px 20px;
+            border-radius: 12px;
+            border: none;
+            background: #00f7ff;
+            color: black;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s ease;
+            box-shadow: 0 0 15px #00f7ff;
+        }
+
+        input[type="submit"]:hover {
+            background: black;
+            color: #00f7ff;
+            border: 2px solid #00f7ff;
+            box-shadow: 0 0 30px #00f7ff;
+            transform: scale(1.05);
+        }
+
+        h2 {
+            margin-top: 20px;
+            text-align: center;
+            font-size: 1rem;
+            text-shadow: 0 0 10px #00f7ff;
+        }
+
+        /* Scrollbar Styling */
+        textarea::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        textarea::-webkit-scrollbar-thumb {
+            background: #00f7ff;
+            border-radius: 10px;
+        }
+
+        /* Responsive */
+        @media (max-width: 600px) {
+            .input-group {
+                flex-direction: column;
+            }
+
+            input[type="submit"] {
+                width: 100%;
+            }
+        }
+    </style>
+
+    <script>
+        function sb() {
+            let chatbox = document.getElementById("chatbox");
+            chatbox.scrollTop = chatbox.scrollHeight;
+        }
+    </script>
+</head>
+
+<body onload="sb()">
+
+    <div class="container">
+        <h1>🤖 PC AI CHATBOT</h1>
+
+        <form method="POST">
+
+            <textarea name="chat" id="chatbox" readonly>{{chat}}</textarea>
+
+            <div class="input-group">
+                <input type="text" name="qts" placeholder="Ask me anything..." required />
+                <input type="submit" value="Send" />
+            </div>
+
+        </form>
+
+        <h2>{{ msg }}</h2>
+    </div>
+
+</body>
+</html>
